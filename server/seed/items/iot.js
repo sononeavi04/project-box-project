@@ -1,0 +1,90 @@
+import { product } from '../shared.js'
+
+export const iot = [
+  product({
+    slug: 'nodemcu-esp8266',
+    name: 'NodeMCU ESP8266 Development Board',
+    category: 'iot',
+    brand: 'Espressif',
+    tagline: 'The budget Wi-Fi board for cloud-connected mini projects.',
+    description:
+      'Perfect for IoT lab submissions: connect a sensor, push data to a dashboard and control a relay from your phone. Programmable with the Arduino IDE or MicroPython.',
+    dailyPrice: 55,
+    weeklyPrice: 279,
+    deposit: 500,
+    totalStock: 12,
+    featured: true,
+    specs: [
+      ['Chip', 'ESP8266EX, 80 MHz'],
+      ['Wireless', 'Wi-Fi 802.11 b/g/n'],
+      ['GPIO', '11 digital pins'],
+      ['Analog input', '1 channel (10-bit)'],
+      ['Flash', '4 MB'],
+      ['Programming', 'Micro USB'],
+    ],
+  }),
+  product({
+    slug: 'relay-module-4-channel',
+    name: '4-Channel Relay Module (5V)',
+    category: 'iot',
+    brand: 'Generic',
+    tagline: 'Switch four appliances safely from any microcontroller.',
+    description:
+      'Opto-isolated relay board for home automation projects. Each channel has an LED indicator and screw terminals rated for mains loads when used with proper supervision.',
+    dailyPrice: 25,
+    weeklyPrice: 125,
+    deposit: 250,
+    totalStock: 15,
+    specs: [
+      ['Channels', '4'],
+      ['Coil voltage', '5V DC'],
+      ['Contact rating', '10A at 250V AC / 10A at 30V DC'],
+      ['Isolation', 'Opto-coupled'],
+      ['Logic', 'Active low input'],
+    ],
+    instructions:
+      'Use low-voltage DC loads for student demonstrations. Mains wiring must be done only under lab supervision with the supply switched off. Never touch the relay terminals while powered.',
+  }),
+  product({
+    slug: 'bme280-weather-sensor',
+    name: 'BME280 Pressure, Temp & Humidity Sensor',
+    category: 'iot',
+    brand: 'Bosch',
+    tagline: 'Three environmental readings over I2C or SPI.',
+    description:
+      'A precise environmental sensor for weather stations and altitude experiments. Compact breakout with level shifting so it works with both 3.3V and 5V boards.',
+    dailyPrice: 45,
+    weeklyPrice: 225,
+    deposit: 450,
+    totalStock: 10,
+    specs: [
+      ['Measures', 'Temperature, humidity, pressure'],
+      ['Interface', 'I2C and SPI'],
+      ['Supply', '1.8V – 5V'],
+      ['Pressure range', '300 – 1100 hPa'],
+      ['Accuracy', '±1 °C, ±3% RH'],
+    ],
+  }),
+  product({
+    slug: 'esp8266-wifi-module',
+    name: 'ESP-01 Wi-Fi Module',
+    category: 'iot',
+    brand: 'Espressif',
+    tagline: 'Bare-bones Wi-Fi add-on for existing Arduino projects.',
+    description:
+      'A tiny serial Wi-Fi module for adding connectivity to a project that already has an Arduino. Requires a 3.3V supply — a level shifter is included in the pack.',
+    dailyPrice: 39,
+    weeklyPrice: 199,
+    deposit: 400,
+    totalStock: 12,
+    condition: 'Good',
+    specs: [
+      ['Chip', 'ESP8266EX'],
+      ['Interface', 'UART (AT commands)'],
+      ['Supply', '3.3V, 300 mA peak'],
+      ['GPIO', '2 usable'],
+      ['Antenna', 'PCB trace'],
+    ],
+    included: ['ESP-01 module', '3.3V level shifter adapter', 'Jumper wires', 'Pinout card'],
+  }),
+]
