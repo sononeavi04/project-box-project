@@ -4,7 +4,7 @@
 
 ### Rent the tech you need. Pay only for the time you use it.
 
-A full-stack electronics rental platform for students, with product discovery, date-based availability, rental requests, student accounts, and an admin dashboard.
+A full-stack electronics rental platform for students, with product discovery, date-based availability, rental requests, student accounts, and an admin dashboard.\n\n[🌐 Open the live ProjectBox site](https://projectbox-avi.onrender.com)
 
 [![React](https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=20232A)](#tech-stack)
 [![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](#tech-stack)
@@ -13,7 +13,7 @@ A full-stack electronics rental platform for students, with product discovery, d
 
 <br />
 
-[✨ Features](#features) · [🚀 Quick Start](#quick-start) · [🧭 App Tour](#app-tour) · [🛠️ Tech Stack](#tech-stack) · [👤 Credits](#credits)
+[🌐 Live Website](https://projectbox-avi.onrender.com) · [✨ Features](#features) · [🚀 Quick Start](#quick-start) · [🧭 App Tour](#app-tour) · [🛠️ Tech Stack](#tech-stack) · [👤 Credits](#credits)
 
 </div>
 
