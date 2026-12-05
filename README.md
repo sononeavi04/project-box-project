@@ -8,7 +8,7 @@ A full-stack electronics rental platform for students, with product discovery, d
 
 [![React](https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=20232A)](#tech-stack)
 [![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](#tech-stack)
-[![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](#database)
+[![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](#tech-stack)
 [![License](https://img.shields.io/badge/Status-Student_Project-blue?style=for-the-badge)](#about)
 
 <br />
