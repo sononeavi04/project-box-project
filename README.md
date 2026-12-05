@@ -1,288 +1,224 @@
-# ProjectBox — Electronics Rental Platform for Students
+<div align="center">
 
-A complete, working rental platform for college electronics: catalog with live availability,
-date-based pricing, student accounts, rental workflow, admin dashboard, and manual pickup payments.
-Built with **React + Vite + Tailwind CSS** on the frontend and **Node.js + Express** on the backend,
-with **SQLite** (built into Node.js) as the database.
+# 📦 ProjectBox
 
----
+### Rent the tech you need. Pay only for the time you use it.
 
-## 1. Requirements (Windows 11)
+A full-stack electronics rental platform for students, with product discovery, date-based availability, rental requests, student accounts, and an admin dashboard.
 
-| Tool | Version | Notes |
-|---|---|---|
-| Node.js | **22 or newer** (24 LTS recommended) | https://nodejs.org — use the "LTS" installer, keep "Add to PATH" checked |
-| npm | comes with Node | verify with `npm -v` |
-| Google Chrome | any recent version | for viewing the site |
+[![React](https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react&logoColor=20232A)](#tech-stack)
+[![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](#tech-stack)
+[![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](#database)
+[![License](https://img.shields.io/badge/Status-Student_Project-blue?style=for-the-badge)](#about)
 
-The database needs **no server, no installer and no credentials** — see section 5.
+<br />
 
-### Check your Node version first
+[✨ Features](#features) · [🚀 Quick Start](#quick-start) · [🧭 App Tour](#app-tour) · [🛠️ Tech Stack](#tech-stack) · [👤 Credits](#credits)
 
-Open **PowerShell** and run:
-
-```powershell
-node -v
-```
-
-You must see `v22.x`, `v24.x` or higher. If you see `v20` or lower, reinstall Node from nodejs.org.
-(The app uses Node's built-in `node:sqlite` driver, which does not exist in older versions.)
+</div>
 
 ---
 
-## 2. Run it (development)
+## About
 
-1. **Unzip** the archive somewhere simple, e.g. `C:\Projects\projectbox`
-   (avoid OneDrive-synced folders and paths with unusual characters).
-2. Open **PowerShell** in that folder:
-   - Shift + right-click the folder → *Open PowerShell window here*, or
-   - `cd C:\Projects\projectbox`
-3. Install dependencies (one time, needs internet, ~1 minute):
+ProjectBox helps students browse electronics, check rental availability for selected dates, and submit rental requests. Administrators can manage inventory, categories, students, payments, and the rental workflow.
+
+The frontend is built with React, Vite, and Tailwind CSS. The backend uses Node.js and Express, with SQLite for local data storage.
+
+## Features
+
+| 🛍️ Discover | 📅 Rent | 🧑‍🎓 Student space | 🛠️ Admin tools |
+| --- | --- | --- | --- |
+| Searchable electronics catalog | Date-based availability and pricing | Account and rental dashboard | Products, stock, and categories |
+| Category and price filters | Cart with rental charges and deposits | Rental and payment history | Rental workflow management |
+| Product details and specifications | Pickup payment options (cash or UPI) | Profile management | Student and payment management |
+| Sorting and pagination | Rental request tracking |  | Dashboard charts |
+
+## Quick Start
+
+### Requirements
+
+- Windows 11 (instructions below are for Windows)
+- Node.js 22 or newer
+- npm (included with Node.js)
+- Google Chrome or another modern browser
+
+### Run in development
+
+1. Clone or download this repository and open a terminal in the project folder.
+2. Install dependencies:
 
    ```powershell
    npm install
    ```
 
-4. Start frontend **and** backend together:
+3. Start the frontend and API:
 
    ```powershell
    npm run dev
    ```
 
-   You should see:
+4. Open **http://localhost:3000**.
 
-   ```
-   Starting ProjectBox…
-     Web app (open this)  →  http://localhost:3000
-     API                  →  http://localhost:3001/api
-   [projectbox] API ready      →  http://localhost:3001/api
-   [projectbox] Database file  →  ...\server\data\projectbox.db
-   ```
+The API runs at **http://localhost:3001/api**. Stop the servers with `Ctrl + C`.
 
-5. Open **Google Chrome** and go to:
+> The app uses Node.js' built-in `node:sqlite` module, which requires Node.js 22 or newer. No separate database server or credentials are needed.
 
-   ### 👉 http://localhost:3000
+## Demo Accounts
 
-That is the correct local URL for development. Stop both servers with `Ctrl + C` in that window.
-
-> If PowerShell blocks npm with a script-execution error, run once:
-> `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
-
----
-
-## 3. Demo accounts
-
-Seeded automatically on first start.
+Seeded accounts are available after the first start:
 
 | Role | Email | Password |
-|---|---|---|
+| --- | --- | --- |
 | Student | `aditi@student.in` | `Student@123` |
 | Student | `rohan@student.in` | `Student@123` |
 | Admin | `admin@projectbox.in` | `Admin@123` |
 
-- Students register themselves at `/register`.
-- Admin accounts **cannot** be created from the public site — the seeded admin is the only way in.
-- Admin area: **http://localhost:3000/admin** (students are redirected to their own dashboard).
+These are local demo accounts for trying the app. Students can also register through the site. Admin accounts are seeded and cannot be created through public registration.
 
----
+## App Tour
 
-## 4. Production-style run (one server, one URL)
+| Page | What you can do |
+| --- | --- |
+| `/` | Explore featured products, categories, and how rentals work |
+| `/electronics` | Search, filter, sort, and browse the catalog |
+| `/electronics/:slug` | Review product details and check availability |
+| `/cart` | Review rental dates, quantities, charges, and deposits |
+| `/checkout` | Submit a rental request |
+| `/dashboard` | View student rentals, payments, and profile |
+| `/admin` | Manage inventory, rentals, students, and payments |
+| `/about`, `/contact`, `/faq` | Read project and support information |
+| `/terms`, `/return-policy`, `/damage-policy` | Review rental policies |
+
+## Rental Flow
+
+```text
+Browse catalog → Choose product and dates → Add to cart → Submit request
+      → Admin review → Pickup → Return request → Return complete
+```
+
+Payment is collected at pickup by cash or UPI and confirmed manually by an administrator. There is no online payment gateway.
+
+## Tech Stack
+
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, Vite, Tailwind CSS |
+| Backend | Node.js, Express |
+| Database | SQLite using Node's built-in `node:sqlite` |
+| Authentication | JWT-based authentication with cookies |
+| Development | npm scripts, Vite |
+
+## More Setup & Reference
+
+<details>
+<summary><strong>Production-style run</strong></summary>
+
+Build the frontend and start the Express server:
 
 ```powershell
 npm run build
 npm run server
 ```
 
-Then open **http://localhost:3001** in Chrome.
+Open **http://localhost:3001**. Express serves the built frontend and API from one server. Set `PORT` in `.env` to choose another port. `npm start` is an alias for `npm run server`.
 
-- `npm run build` compiles the React app into `dist/`.
-- `npm run server` starts Express, which serves both the API (`/api`) **and** the built app from `dist/`.
-- Set `PORT` in `.env` (e.g. `PORT=8080`) if 3001 is busy; open that port instead.
-- `npm start` is an alias for the same command.
+</details>
 
-Use this mode for a single-window demo or viva presentation — one terminal, one URL, no Vite.
+<details>
+<summary><strong>Database, seed data, and reset</strong></summary>
 
----
+SQLite is stored in `server/data/projectbox.db` and is created automatically. The schema is in `server/schema.sql`. Seed data is added when tables are empty and includes categories, products, demo students, rentals, and the admin account.
 
-## 5. Database: SQLite (no PostgreSQL or Prisma)
+To reset the local database:
 
-**Important:** this project does **not** use PostgreSQL or Prisma. It uses **SQLite via Node's
-built-in `node:sqlite` module**, i.e. a single file on disk. That is deliberate:
-
-- nothing to install or configure — no server, no user, no password, no connection string;
-- the data survives restarts and travels with the folder;
-- the whole dataset is one file you can back up by copying.
-
-So the “configure PostgreSQL” step is simply: **skip it.** There is no `DATABASE_URL` to fill in.
-
-### Where the database lives
-
-```
-server/data/projectbox.db        ← the database (created automatically)
-server/data/projectbox.db-wal    ← SQLite write-ahead log (auto)
-server/data/uploads/             ← product images uploaded from the admin panel
+```powershell
+npm run db:reset
 ```
 
-Both `server/data` and `uploads` are created on first run.
+The next server start recreates and seeds the database. To also remove uploaded images, run:
 
-### Schema and “migrations”
-
-The schema is in a normal SQL file you can open and read:
-
-```
-server/schema.sql
+```powershell
+npm run db:reset -- --with-uploads
 ```
 
-It is applied automatically every time the server boots using
-`CREATE TABLE IF NOT EXISTS …`, so the first start creates all tables and later starts are no-ops.
-That is the migration mechanism for this project:
+To back up data, stop the server and copy `server/data/projectbox.db` and `server/data/uploads/`.
 
-- **Fresh install:** just `npm run dev` — tables + seed data are created.
-- **Changed the schema:** add your new `CREATE TABLE IF NOT EXISTS` / `ALTER TABLE` statements to
-  `server/schema.sql` (they run on the next start), or rebuild from scratch with `npm run db:reset`.
-- **Clean slate:** `npm run db:reset` deletes the database file; the next start recreates and reseeds it.
-  Add `-- --with-uploads` to also delete uploaded product images.
+</details>
 
-### Seed data
+<details>
+<summary><strong>Environment variables</strong></summary>
 
-Seeding is automatic and idempotent (`server/seed/`):
-
-- 9 categories and 48 real electronic products with INR daily/weekly rates and deposits;
-- 4 demo students and 11 rentals covering every status (including overdue ones) so the admin
-  dashboard has charts and activity on day one;
-- the admin account.
-
-It only runs when the tables are empty, so your own data is never overwritten.
-
-### Backup / move data
-
-Stop the server, then copy `server/data/projectbox.db` (and `server/data/uploads`). Restore by
-copying them back. Delete them to start over.
-
-> If you specifically need PostgreSQL for a college submission, that requires porting the data
-> layer (`server/db.js` + the SQL in `server/routes/*`) to `pg` or Prisma — the SQL dialect differs
-> (`AUTOINCREMENT` → `SERIAL/IDENTITY`, `datetime('now')` → `now()`, `?` → `$1`). The app as shipped
-> is complete and working on SQLite; nothing is mocked.
-
----
-
-## 6. Environment variables
-
-Copy `.env.example` to `.env` **only if** you want to change defaults — the app runs fine without it.
+Copy `.env.example` to `.env` if you want to change defaults. The app runs without a custom `.env` file.
 
 | Variable | Default | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | `API_PORT` | `3001` | Express API port in development |
-| `WEB_PORT` | `3000` | Vite dev server port (the URL you open) |
-| `PORT` | *(empty)* | Port for `npm run server`; falls back to `API_PORT` |
-| `NODE_ENV` | `development` | `production` tightens the auth cookie |
-| `JWT_SECRET` | *(auto)* | JWT signing secret; if empty, a random one is generated into `server/data/.jwt-secret` |
+| `WEB_PORT` | `3000` | Vite development server port |
+| `PORT` | Empty | Production-style server port; falls back to `API_PORT` |
+| `NODE_ENV` | `development` | Set to `production` for production cookie settings |
+| `JWT_SECRET` | Generated automatically | JWT signing secret |
 
-No passwords, API keys or connection strings are included in this project.
+</details>
 
----
+<details>
+<summary><strong>Available npm commands</strong></summary>
 
-## 7. npm scripts
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the API and Vite development server |
+| `npm run build` | Build the frontend into `dist/` |
+| `npm run server` | Start Express and serve the built frontend |
+| `npm start` | Alias for `npm run server` |
+| `npm run db:reset` | Reset the local SQLite database |
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Starts API (3001) **and** Vite (3000) together → open http://localhost:3000 |
-| `npm run build` | Builds the React app into `dist/` |
-| `npm run server` | Starts Express in production mode (serves `dist/` + API) on `PORT`/`API_PORT` |
-| `npm start` | Same as `npm run server` |
-| `npm run db:reset` | Deletes the SQLite database so the next start reseeds it |
+</details>
 
----
+<details>
+<summary><strong>Project structure</strong></summary>
 
-## 8. Project structure
-
-```
-projectbox/
-├─ index.html                 # Vite HTML entry
-├─ package.json
-├─ vite.config.js             # dev server + /api and /uploads proxy
-├─ tailwind.config.js / postcss.config.js
-├─ .env.example
-├─ public/
-│  ├─ images/                 # hero + product/category photography
-│  └─ favicon.svg
-├─ server/                    # backend (Node + Express)
-│  ├─ index.js                # app bootstrap, routes, static build serving
-│  ├─ env.js                  # optional .env loading + Node version guard
-│  ├─ config.js               # JWT secret handling
-│  ├─ auth.js                 # JWT, cookies, requireAuth / requireAdmin
-│  ├─ db.js                   # SQLite connection + query helpers + availability logic
-│  ├─ schema.sql              # full database schema
-│  ├─ serialize.js            # API response shapes
-│  ├─ seed/                   # categories, 48 products, demo accounts & rentals
-│  ├─ routes/                 # auth, catalog, rentals, payments, admin, admin-ops
-│  └─ data/                   # created at runtime: projectbox.db + uploads/
-├─ scripts/
-│  ├─ dev.js                  # runs API + Vite together
-│  └─ reset-db.js             # npm run db:reset
-└─ src/                       # frontend (React)
-   ├─ main.jsx / App.jsx      # routes and providers
-   ├─ index.css               # Tailwind + design system
-   ├─ lib/                    # api client, currency/date/pricing helpers
-   ├─ context/                # auth, cart, toasts
-   ├─ components/             # navbar, footer, product card, charts, rental card…
-   └─ pages/                  # home, catalog, product, cart, checkout, dashboard,
-                              # login, register, about, contact, FAQ, policies, admin/*
+```text
+project-box-project/
+├── public/          # Static assets
+├── scripts/         # Development and database utilities
+├── server/
+│   ├── routes/      # API routes
+│   ├── seed/        # Demo data
+│   ├── schema.sql   # Database schema
+│   └── index.js     # Express app
+└── src/
+    ├── components/  # Reusable UI
+    ├── context/     # App state
+    ├── pages/       # Application pages
+    └── lib/          # API and helper utilities
 ```
 
----
+</details>
 
-## 9. Pages and routes
+<details>
+<summary><strong>Troubleshooting</strong></summary>
 
-| Route | What it is |
-|---|---|
-| `/` | Homepage: hero, categories, featured products, how it works, benefits, testimonials |
-| `/electronics` | Catalog with search, category/price/availability filters, sorting, pagination |
-| `/electronics/:slug` | Product details, specs, what's included, date-based availability + booking panel |
-| `/cart` | Rental cart with dates, quantities, rental charges and refundable deposits |
-| `/checkout` | Submit rental request (Cash on Pickup / UPI on Pickup — payment confirmed manually) |
-| `/dashboard` | Student dashboard: overview, rentals, payments, profile |
-| `/admin` | Admin: revenue/charts, rental workflow, products & stock, categories, students, payments |
-| `/about`, `/contact`, `/faq` | Company pages; contact form is stored in the database |
-| `/terms`, `/return-policy`, `/damage-policy` | Rental terms and policies |
+- **Dependencies missing:** run `npm install` in the project directory.
+- **Node version error:** install Node.js 22 or newer, then reopen the terminal.
+- **Port already in use:** change `API_PORT` and `WEB_PORT` in `.env`, then restart.
+- **Site cannot be reached:** make sure `npm run dev` is still running and open port 3000.
+- **API or login errors in development:** use port 3000 for the app; Vite proxies API requests to port 3001.
 
-Rental statuses: Pending Approval → Approved → Ready for Pickup → Rented → Return Requested →
-Returned, plus Rejected and Cancelled.
+</details>
 
----
+## Credits
 
-## 10. Troubleshooting (Windows)
+Created and maintained by **Avi**.
 
-**`npm run dev` says “Dependencies are missing”** → run `npm install` in the project folder.
-
-**“Node.js 22 or newer” message** → install the current LTS from nodejs.org, then reopen PowerShell.
-
-**Port already in use (`EADDRINUSE`)** → something is on 3000/3001. Either close it, or set
-`API_PORT=3011` and `WEB_PORT=3010` in `.env` and restart (`npm run dev`), then open
-http://localhost:3010.
-
-**Chrome shows “This site can’t be reached”** → the dev server is not running. Check the terminal
-window is still open and shows `VITE … ready` and `API ready`.
-
-**Login does nothing / API errors** → make sure you opened **port 3000** (dev), not 3001 in dev mode.
-In dev, Vite proxies `/api` to 3001 automatically.
-
-**Want a clean database** → stop the server, run `npm run db:reset`, start again.
-
-**Windows SmartScreen / antivirus prompt when running npm** → allow Node.js; it is only starting a
-local web server.
-
-**Path with spaces or OneDrive** → if install behaves oddly, move the folder to `C:\Projects\projectbox`.
+[![GitHub](https://img.shields.io/badge/GitHub-sononeavi04-181717?style=flat-square&logo=github)](https://github.com/sononeavi04)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-avisonone11-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/avisonone11)
 
 ---
 
-## 11. What is deliberately not included
+<div align="center">
 
-- **No online payment gateway.** Payments are collected at pickup (cash/UPI) and confirmed manually
-  by admin, as designed.
-- **No Prisma / PostgreSQL** (see section 5).
-- **No email service.** Contact messages and rental requests are stored in the database and shown in
-  the admin dashboard / student dashboard.
+If you find the project interesting, feel free to explore the code and leave feedback.
 
-Everything else — auth, availability, pricing, booking workflow, admin CRUD, image upload, search,
-filters, charts — is functional.
+**Built as a hands-on full-stack project.**
+
+</div>
